@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctx-store"
+version = "0.1.0"
+description = "Append-only context store for coding agents: one sentence in, SQLite FTS5 search out."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+ctx = "ctx:main"
+
+[tool.setuptools]
+py-modules = ["ctx"]
