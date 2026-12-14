@@ -9,13 +9,13 @@ Zero third-party dependencies. Runs on Python 3.9+ across macOS, Linux, and Wind
 Using `uv`:
 
 ```sh
-uv tool install git+ssh://git@github.com/lansmurf/ctx.git
+uv tool install git+https://github.com/lansmurf/ctx.git
 ```
 
 Or clone and symlink into `~/.local/bin/ctx`:
 
 ```sh
-git clone git@github.com:lansmurf/ctx.git
+git clone https://github.com/lansmurf/ctx.git
 cd ctx
 ./install.sh
 ```
