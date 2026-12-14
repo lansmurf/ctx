@@ -39,22 +39,22 @@ ctx init --ticket-prefix ENG,OPS
 Record findings as you work:
 
 ```sh
-ctx add -r -t ENG-42 "MTU mismatch ruled out on gpu-03: ping -M do -s 8972 succeeded to both peers."
-ctx add -c -t ENG-42 "Confirmed stale ARP entry on eth0 caused the drops; ip neigh flush restored traffic."
-ctx add -d -t ENG-42 "Keep the old endpoint until mobile clients ship v3."
-ctx add -m -t ENG-42 "Cordoned node gpu-03 in prod while replacing the transceiver."
-ctx add -f -g "Staging DB proxy runs in namespace platform-staging as deployment cloud-sql-proxy."
+ctx add -r -t ENG-42 "Connection pool exhaustion ruled out on web-01: active connections stayed under 20% during peak."
+ctx add -c -t ENG-42 "Confirmed stale cache key caused the 500s; flushing redis restored requests."
+ctx add -d -t ENG-42 "Keep the v1 endpoint until mobile clients finish migrating."
+ctx add -m -t ENG-42 "Drained web-01 from the load balancer while rotating TLS certs."
+ctx add -f -g "Read replicas run in the reporting namespace with a 30s query timeout."
 ```
 
 Query and brief later sessions:
 
 ```sh
 ctx brief ENG-42
-ctx brief gpu-03
-ctx q arp eth0
+ctx brief web-01
+ctx q cache redis
 ctx q -k decision -n 20
 ctx show <id-prefix>
-ctx retract <id-prefix> "superseded after firmware upgrade"
+ctx retract <id-prefix> "superseded after pool config change"
 ctx stats
 ```
 
@@ -80,7 +80,6 @@ Every `ctx add`, `ctx amend`, and `ctx retract` commits the touched shard and pu
 2. Add hooks so sessions automatically receive context on startup and on first touch of a live host:
    - Claude Code: merge `examples/claude-hooks.json` into `~/.claude/settings.json`
    - Codex: merge `examples/codex-hooks.json` into `~/.codex/hooks.json`
-   - Antigravity CLI: merge `examples/agy-hooks.json` into `~/.gemini/config/hooks.json`
 
 `ctx hook session` injects the brief for the ticket detected in the current git branch or directory. `ctx hook touch` watches live infrastructure commands (`ssh`, `kubectl`, `scp`, `rsync`, `helm`, `terraform`, `docker` by default) and injects prior ruled-out items and live-system changes the first time a session touches a host.
 
